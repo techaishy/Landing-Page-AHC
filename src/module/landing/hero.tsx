@@ -4,14 +4,12 @@ import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#070b16]">
-      {/* Base gradient */}
+    <section id="#" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#070b16]">
+   
       <div
         className="absolute inset-0 z-0 
         bg-linear-to-br from-indigo-900/10 via-slate-900 to-black"
       />
-
-      {/* Moving glow background */}
       <motion.div
         className="absolute top-[-20%] left-1/2 -translate-x-1/2 
         w-200 h-200 bg-indigo-600/20 blur-[140px] rounded-full z-0"
@@ -26,17 +24,14 @@ export default function Hero() {
         }}
       />
 
-      {/* Radial highlight */}
       <div
         className="absolute inset-0 z-0 
         bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.18),transparent_45%)]"
       />
 
-      {/* Noise */}
       <div className="absolute inset-0 z-0 opacity-[0.04] bg-[url('/noise.png')]" />
 
       <div className="relative z-10 max-w-6xl mx-auto min-h-screen grid md:grid-cols-2 gap-12 px-6 items-center">
-        {/* TEXT */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
@@ -122,14 +117,13 @@ export default function Hero() {
           </motion.button>
         </motion.div>
 
-        {/* IMAGE */}
+    
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.9, ease: "easeOut" }}
           className="relative"
         >
-          {/* image glow */}
           <motion.div
             className="absolute -inset-1 rounded-2xl 
             bg-linear-to-r from-indigo-500/40 to-blue-500/30 blur-xl"

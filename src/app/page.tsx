@@ -1,8 +1,9 @@
-import Hero from '@/module/hero/hero';
-import About from '@/module/about/about';
-import Services from '@/module/layanan/services';
-import Contact from '@/module/contact/contact';
-import Footer from '@/module/footer/footer';
+import Hero from '@/module/landing/hero';
+import About from '@/module/landing/about';
+import Services from '@/module/landing/services';
+import Contact from '@/module/landing/contact';
+import Footer from '@/module/landing/footer';
+import Maps from '@/module/landing/maps';
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <Hero />
       <About />
       <Services />
+      <Maps />
       <Contact />
       <Footer />
     </>

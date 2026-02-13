@@ -4,14 +4,12 @@ import { ArrowRight } from "lucide-react";
 
 export default function About() {
   return (
-    <section id="about" className="relative py-32 px-6 overflow-hidden bg-[#070b16]">
-      
-      {/* base gradient */}
+    <section id="tentangkami" className="relative py-32 px-6 overflow-hidden bg-[#070b16]">
+
       <div className="absolute inset-0 -z-10 
         bg-linear-to-b from-[#0c1020] via-[#090c17] to-black" 
       />
 
-      {/* floating gold blur */}
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
         whileInView={{ opacity: 1, scale: 1 }}
@@ -22,19 +20,17 @@ export default function About() {
           bg-yellow-500/15 blur-[180px] rounded-full"
       />
 
-      {/* subtle radial light */}
       <div className="absolute inset-0 -z-10 
         bg-[radial-gradient(circle_at_top,rgba(255,215,120,0.08),transparent_45%)]" 
       />
 
-      {/* grain */}
+
       <div className="absolute inset-0 -z-10 opacity-[0.04] 
         bg-[url('/noise.png')]" 
       />
 
       <div className="max-w-6xl mx-auto">
         
-        {/* Title */}
         <motion.h2 
           initial={{ opacity: 0, y: 30 }} 
           whileInView={{ opacity: 1, y: 0 }}
@@ -66,7 +62,6 @@ export default function About() {
 
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           
-          {/* Image */}
           <motion.div
             initial={{ opacity: 0, x: -60 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -84,7 +79,6 @@ export default function About() {
             />
           </motion.div>
 
-          {/* Content */}
           <motion.div
             initial={{ opacity: 0, x: 60 }}
             whileInView={{ opacity: 1, x: 0 }}

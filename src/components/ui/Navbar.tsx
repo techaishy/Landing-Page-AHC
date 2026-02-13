@@ -1,11 +1,11 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import Link from "next/link"
-import { motion, AnimatePresence } from "framer-motion"
+import { useState } from "react";
+import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <motion.header
@@ -14,13 +14,12 @@ export default function Navbar() {
       transition={{ duration: 0.6, ease: "easeOut" }}
       className="fixed top-4 left-0 right-0 z-50"
     >
-     
       <div className="mx-auto max-w-6xl px-6">
-        <div className="h-16 flex items-center justify-between rounded-2xl
+        <div
+          className="h-16 flex items-center justify-between rounded-2xl
           bg-white/5 backdrop-blur-xl border border-white/10
-          shadow-[0_8px_30px_rgba(0,0,0,0.25)] px-6">
-
-       
+          shadow-[0_8px_30px_rgba(0,0,0,0.25)] px-6"
+        >
           <div className="flex items-center gap-4">
             <img src="/LOGO.png" alt="Logo AISHY" className="h-10 w-auto" />
             <div className="w-px h-8 bg-white/30" />
@@ -30,18 +29,26 @@ export default function Navbar() {
           </div>
 
           <nav className="hidden md:flex items-center gap-8">
-            {["Beranda", "Layanan", "Tentang Kami", "Kontak", "Kuesioner"].map(
-              (item) => (
-                <Link
-                  key={item}
-                  href={`#${item.toLowerCase().replace(" ", "")}`}
-                  className="relative text-sm text-gray-200 hover:text-white transition group"
-                >
-                  {item}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5
-                    bg-blue-400 transition-all group-hover:w-full" />
-                </Link>
-              )
+            {["Beranda", "Tentang Kami", "Layanan", "Kontak", "Kuesioner"].map(
+              (item) => {
+                const href =
+                  item === "Kuesioner"
+                    ? "/kuesioner"
+                    : `#${item.toLowerCase().replace(/\s/g, "")}`;
+                return (
+                  <Link
+                    key={item}
+                    href={href}
+                    className="relative text-sm text-gray-200 hover:text-white transition group"
+                  >
+                    {item}
+                    <span
+                      className="absolute -bottom-1 left-0 w-0 h-0.5
+                    bg-blue-400 transition-all group-hover:w-full"
+                    />
+                  </Link>
+                );
+              },
             )}
           </nav>
 
@@ -51,12 +58,32 @@ export default function Navbar() {
             aria-label="Toggle Menu"
           >
             {open ? (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M6 18L18 6M6 6l12 12"
+                />
               </svg>
             ) : (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
               </svg>
             )}
           </button>
@@ -75,20 +102,27 @@ export default function Navbar() {
               shadow-xl px-6 py-6 space-y-5"
           >
             {["Beranda", "Layanan", "Tentang Kami", "Kontak", "Kuesioner"].map(
-              (item) => (
+              (item) => {
+                const href =
+                  item === "Kuesioner"
+                    ? "/kuesioner"
+                    : `#${item.toLowerCase().replace(/\s/g, "")}`;
+            
+                return (
                 <Link
                   key={item}
-                  href={`#${item.toLowerCase().replace(" ", "")}`}
+                  href={href}
                   onClick={() => setOpen(false)}
                   className="block text-gray-200 hover:text-white text-base transition"
                 >
                   {item}
                 </Link>
-              )
+              );
+                }
             )}
           </motion.nav>
         )}
       </AnimatePresence>
     </motion.header>
-  )
+  );
 }

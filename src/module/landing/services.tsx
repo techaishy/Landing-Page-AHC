@@ -1,22 +1,22 @@
 "use client";
 import { motion,useMotionValue, useTransform } from "framer-motion";
-import { Code2, Cloud, Settings } from "lucide-react";
+import { Activity, FileCheck2, Wrench } from "lucide-react";
 
 const services = [
   {
-    title: "Software Development",
-    desc: "Pengembangan aplikasi modern, aman, dan scalable sesuai kebutuhan bisnis.",
-    icon: Code2,
+    title: "Kalibrasi Alat Kesehatan",
+    desc: "Kalibrasi alat medis seperti tensimeter, thermometer, timbangan medis, dan perangkat kesehatan lainnya sesuai standar yang berlaku.",
+    icon: Activity,
   },
   {
-    title: "IT Consulting",
-    desc: "Pendampingan teknis strategis untuk meningkatkan efisiensi dan performa sistem.",
-    icon: Settings,
+    title: "Pemeliharaan Alat Kesehatan",
+    desc: "Layanan pengecekan dan perawatan alat kesehatan untuk menjaga performa, keandalan, dan usia pakai alat.",
+    icon: Wrench,
   },
   {
-    title: "Cloud Integration",
-    desc: "Migrasi dan integrasi cloud dengan standar keamanan tinggi.",
-    icon: Cloud,
+    title: "Sertifikat & Laporan Kalibrasi",
+    desc: "Penerbitan sertifikat kalibrasi dan laporan hasil pengujian yang tertelusur untuk kebutuhan audit, akreditasi, dan legalitas.",
+    icon: FileCheck2,
   },
 ];
 
@@ -34,13 +34,11 @@ export default function Services() {
     mouseY.set(e.clientY / window.innerHeight);
   }
   return (
-    <section onMouseMove={handleMouseMove} className="relative py-32 px-6 overflow-hidden bg-[#070b16]">
+    <section id="layanan" onMouseMove={handleMouseMove} className="relative py-32 px-6 overflow-hidden bg-[#070b16]">
 
-      {/* base gradient */}
       <div className="absolute inset-0 -z-10 
         bg-linear-to-b from-black via-[#090c17] to-black" />
 
-      {/* soft gold glow */}
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
         whileInView={{ opacity: 1, scale: 1 }}

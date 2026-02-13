@@ -15,6 +15,7 @@ export default function Contact() {
 
   return (
     <section
+    id="kontak"
       onMouseMove={handleMouseMove}
       className="relative py-32 px-6 overflow-hidden bg-[#070b16]"
     >
