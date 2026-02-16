@@ -100,6 +100,7 @@ export default function About() {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              onClick={() => window.location.href = "/profile"}
               className="group mt-10 inline-flex items-center gap-2
                 rounded-xl bg-linear-to-r from-yellow-500 to-yellow-400
                 px-6 py-3 text-sm font-semibold text-black

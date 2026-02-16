@@ -125,3 +125,20 @@
     @apply bg-background text-foreground;
   }
 }
+
+.minimal-scrollbar::-webkit-scrollbar {
+  height: 6px;
+}
+
+.minimal-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.minimal-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+}
+
+.minimal-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.6);
+}

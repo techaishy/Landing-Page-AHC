@@ -1,11 +1,52 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { usePathname, useRouter } from "next/navigation";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const navItems = ["Beranda", "Tentang Kami", "Layanan", "Kontak", "Kuesioner"];
+
+const scrollTo = (item: string) => {
+  const id = item.toLowerCase().replace(/\s/g, "");
+
+  if (item === "Kuesioner") {
+    router.push("/kuesioner");
+    setOpen(false);
+    return;
+  }
+
+  if (item === "Beranda") {
+    if (pathname === "/") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      router.push("/"); // pindah ke landing page
+      setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 100); // tunggu 100ms supaya DOM sudah render
+    }
+    setOpen(false);
+    return;
+  }
+
+  if (pathname === "/") {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  } else {
+    router.push("/"); // pindah ke landing page
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }, 100);
+  }
+
+  setOpen(false);
+};
+
 
   return (
     <motion.header
@@ -20,38 +61,33 @@ export default function Navbar() {
           bg-white/5 backdrop-blur-xl border border-white/10
           shadow-[0_8px_30px_rgba(0,0,0,0.25)] px-6"
         >
-          <div className="flex items-center gap-4">
+          {/* LOGO */}
+          <button
+            onClick={() => scrollTo("Beranda")}
+            className="flex items-center gap-4 text-white font-semibold cursor-pointer hover:text-indigo-400"
+          >
             <img src="/LOGO.png" alt="Logo AISHY" className="h-10 w-auto" />
             <div className="w-px h-8 bg-white/30" />
-            <span className="text-white font-semibold text-sm leading-tight tracking-wide">
+            <span className="text-sm leading-tight tracking-wide">
               PT. AISHY HEALTH <br /> CALIBRATION
             </span>
-          </div>
+          </button>
 
+          {/* NAV DESKTOP */}
           <nav className="hidden md:flex items-center gap-8">
-            {["Beranda", "Tentang Kami", "Layanan", "Kontak", "Kuesioner"].map(
-              (item) => {
-                const href =
-                  item === "Kuesioner"
-                    ? "/kuesioner"
-                    : `#${item.toLowerCase().replace(/\s/g, "")}`;
-                return (
-                  <Link
-                    key={item}
-                    href={href}
-                    className="relative text-sm text-gray-200 hover:text-white transition group"
-                  >
-                    {item}
-                    <span
-                      className="absolute -bottom-1 left-0 w-0 h-0.5
-                    bg-blue-400 transition-all group-hover:w-full"
-                    />
-                  </Link>
-                );
-              },
-            )}
+            {navItems.map((item) => (
+              <button
+                key={item}
+                onClick={() => scrollTo(item)}
+                className="relative text-sm text-gray-200 hover:text-white transition group"
+              >
+                {item}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-400 transition-all group-hover:w-full" />
+              </button>
+            ))}
           </nav>
 
+          {/* TOGGLE MOBILE */}
           <button
             onClick={() => setOpen(!open)}
             className="md:hidden text-white"
@@ -90,6 +126,7 @@ export default function Navbar() {
         </div>
       </div>
 
+      {/* NAV MOBILE */}
       <AnimatePresence>
         {open && (
           <motion.nav
@@ -101,25 +138,15 @@ export default function Navbar() {
               bg-black/80 backdrop-blur-xl border border-white/10
               shadow-xl px-6 py-6 space-y-5"
           >
-            {["Beranda", "Layanan", "Tentang Kami", "Kontak", "Kuesioner"].map(
-              (item) => {
-                const href =
-                  item === "Kuesioner"
-                    ? "/kuesioner"
-                    : `#${item.toLowerCase().replace(/\s/g, "")}`;
-            
-                return (
-                <Link
-                  key={item}
-                  href={href}
-                  onClick={() => setOpen(false)}
-                  className="block text-gray-200 hover:text-white text-base transition"
-                >
-                  {item}
-                </Link>
-              );
-                }
-            )}
+            {navItems.map((item) => (
+              <button
+                key={item}
+                onClick={() => scrollTo(item)}
+                className="block text-gray-200 hover:text-white text-base transition w-full text-left"
+              >
+                {item}
+              </button>
+            ))}
           </motion.nav>
         )}
       </AnimatePresence>
