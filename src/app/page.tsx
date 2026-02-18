@@ -4,6 +4,7 @@ import Services from '@/module/landing/services';
 import Contact from '@/module/landing/contact';
 import Footer from '@/module/landing/footer';
 import Maps from '@/module/landing/maps';
+import Client from '@/module/landing/klien';
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <About />
       <Services />
       <Maps />
+      <Client/>
       <Contact />
       <Footer />
     </>
