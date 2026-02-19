@@ -9,7 +9,13 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
 
-  const navItems = ["Beranda", "Tentang Kami", "Layanan", "Kontak", "Kuesioner"];
+  const navItems = [
+    "Beranda",
+    "Tentang Kami",
+    "Layanan",
+    "Kontak",
+    "Kuesioner",
+  ];
 
 const scrollTo = (item: string) => {
   const id = item.toLowerCase().replace(/\s/g, "");
@@ -20,28 +26,23 @@ const scrollTo = (item: string) => {
     return;
   }
 
-  if (item === "Beranda") {
-    if (pathname === "/") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else {
-      router.push("/"); // pindah ke landing page
-      setTimeout(() => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }, 100); // tunggu 100ms supaya DOM sudah render
-    }
+  // Kalau bukan di landing → pindah + hash
+  if (pathname !== "/") {
+    router.push(`/#${id}`);
     setOpen(false);
     return;
   }
 
-  if (pathname === "/") {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+  // Kalau di landing → update hash manual
+  window.history.pushState(null, "", `#${id}`);
+
+  if (id === "beranda") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   } else {
-    router.push("/"); // pindah ke landing page
-    setTimeout(() => {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }, 100);
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
   }
 
   setOpen(false);
@@ -82,7 +83,10 @@ const scrollTo = (item: string) => {
                 className="relative text-sm text-gray-200 hover:text-white transition group"
               >
                 {item}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-400 transition-all group-hover:w-full" />
+                <span
+                  className="absolute -bottom-1 left-0 w-0 h-0.5
+                  bg-blue-400 transition-all group-hover:w-full"
+                />
               </button>
             ))}
           </nav>
@@ -93,35 +97,7 @@ const scrollTo = (item: string) => {
             className="md:hidden text-white"
             aria-label="Toggle Menu"
           >
-            {open ? (
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            ) : (
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              </svg>
-            )}
+            {open ? "✕" : "☰"}
           </button>
         </div>
       </div>

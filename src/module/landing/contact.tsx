@@ -1,5 +1,6 @@
 "use client";
 import { motion, useMotionValue, useTransform } from "framer-motion";
+import Link from "next/link";
 
 export default function Contact() {
   const mouseX = useMotionValue(0);
@@ -84,6 +85,7 @@ export default function Contact() {
           terpercaya, dan sesuai standar internasional.
         </motion.p>
 
+    <Link href="/konsultasi">
         <motion.button
           whileHover={{
             scale: 1.06,
@@ -96,6 +98,7 @@ export default function Contact() {
         >
           Konsultasi Sekarang →
         </motion.button>
+        </Link>
       </div>
     </section>
   );
