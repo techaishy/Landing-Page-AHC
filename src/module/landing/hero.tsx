@@ -50,7 +50,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="
-              mt-12 sm:mt-0
+              mt-4 sm:mt-0
               text-3xl sm:text-4xl md:text-5xl
               font-bold leading-tight tracking-tight
               text-left
