@@ -17,33 +17,12 @@ export default function Contact() {
   return (
     <section
     id="kontak"
-      onMouseMove={handleMouseMove}
-      className="relative py-32 px-6 overflow-hidden bg-[#070b16]"
+      onMouseMove={typeof window !== "undefined" && window.innerWidth > 768 ? handleMouseMove : undefined}
+     className="relative py-20 md:py-32 px-5 sm:px-6 overflow-hidden "
+
     >
-      {/* MAIN INDIGO GLOW (NYAMBUNG HERO) */}
-      <motion.div
-        style={{ x, y }}
-        className="absolute inset-0
-        bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.16),transparent_60%)]
-        blur-[140px]"
-      />
 
-      {/* SECONDARY GOLD ACCENT (HALUS BANGET) */}
-      <motion.div
-        animate={{ opacity: [0.15, 0.25, 0.15] }}
-        transition={{ duration: 10, repeat: Infinity }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
-        w-105 h-105
-        bg-[#d4af37]/10 blur-[160px] rounded-full"
-      />
-
-      {/* SOFT GRADIENT FLOW */}
-      <motion.div
-        animate={{ opacity: [0.4, 0.7, 0.4] }}
-        transition={{ duration: 12, repeat: Infinity }}
-        className="absolute inset-0
-        bg-[linear-gradient(120deg,rgba(255,255,255,0.03),transparent)]"
-      />
+ 
 
       {/* CONTENT */}
       <div className="relative z-10 max-w-5xl mx-auto text-center">
@@ -52,7 +31,8 @@ export default function Contact() {
   whileInView={{ opacity: 1, y: 0 }}
   transition={{ duration: 0.6, ease: "easeOut" }}
   viewport={{ once: true }}
-  className="text-4xl font-bold"
+  className="text-3xl sm:text-4xl font-bold"
+
 >
   <motion.span
     className="

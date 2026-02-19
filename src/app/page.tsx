@@ -10,12 +10,14 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <div className='bg-[#070b16]'>
       <About />
       <Services />
       <Maps />
       <Client/>
       <Contact />
       <Footer />
+      </div>
     </>
   );
 }

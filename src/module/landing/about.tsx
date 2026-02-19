@@ -4,10 +4,15 @@ import { ArrowRight } from "lucide-react";
 
 export default function About() {
   return (
-    <section id="tentangkami" className="relative py-32 px-6 overflow-hidden bg-[#070b16]">
+    <section id="tentangkami" className="relative py-20 md:py-32 px-5 sm:px-6 overflow-hidden ">
 
-      <div className="absolute inset-0 -z-10 
-        bg-linear-to-b from-[#0c1020] via-[#090c17] to-black" 
+      <div className="
+  absolute top-1/3 left-[-10%] -z-10
+  w-[70vw] h-[70vw]
+  md:w-95 md:h-95
+  blur-[120px] md:blur-[180px]
+  bg-yellow-500/15 rounded-full
+"
       />
 
       <motion.div
@@ -75,7 +80,10 @@ export default function About() {
             <img
               src="https://images.unsplash.com/photo-1521791055366-0d553872125f"
               alt="Tentang Perusahaan"
-              className="rounded-2xl shadow-2xl w-full object-cover"
+             className="
+  rounded-2xl shadow-2xl w-full object-cover
+  max-h-70 sm:max-h-90 md:max-h-none
+"
             />
           </motion.div>
 
@@ -84,7 +92,8 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.9, ease: "easeOut" }}
             viewport={{ once: true }}
-            className="text-left"
+           className="text-center md:text-left"
+
           >
             <p className="text-gray-300 text-lg leading-relaxed">
               Kami adalah perusahaan yang bergerak dalam layanan kalibrasi alat

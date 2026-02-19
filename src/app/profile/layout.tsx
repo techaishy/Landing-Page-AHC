@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Footer from "@/module/profile/components/footer";
+import Footer from "@/module/landing/footer";
 
 export default function ProfileLayout({
   children,

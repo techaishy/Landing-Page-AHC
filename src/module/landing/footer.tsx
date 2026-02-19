@@ -1,16 +1,38 @@
-
 "use client";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 
 export default function Footer() {
   const pathname = usePathname();
+  const router = useRouter();
 
   const navItems = ["Beranda", "Tentang Kami", "Layanan", "Kontak", "Kuesioner"];
 
-  const getHref = (item: string) => {
-    if (item === "Kuesioner") return "/kuesioner";
-    return `${pathname === "/" ? "" : "/"}#${item.toLowerCase().replace(/\s/g, "")}`;
+  const scrollTo = (item: string) => {
+    const id = item.toLowerCase().replace(/\s/g, "");
+
+    // ROUTE KHUSUS
+    if (item === "Kuesioner") {
+      router.push("/kuesioner");
+      return;
+    }
+
+    // JIKA BUKAN DI LANDING PAGE
+    if (pathname !== "/") {
+      router.push(id === "beranda" ? "/" : `/#${id}`);
+      return;
+    }
+
+    // SUDAH DI LANDING PAGE
+    window.history.pushState(null, "", id === "beranda" ? "/" : `#${id}`);
+
+    if (id === "beranda") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      document
+        .getElementById(id)
+        ?.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
@@ -22,32 +44,32 @@ export default function Footer() {
 
           {/* COMPANY */}
           <div>
-            <Link href="/" className="text-xl font-semibold text-white cursor-pointer hover:text-indigo-400">
+            <button
+              onClick={() => scrollTo("Beranda")}
+              className="text-xl font-semibold text-white hover:text-indigo-400 transition"
+            >
               PT. Aishy Health Calibration
-            </Link>
-           
+            </button>
+
             <p className="mt-4 text-gray-400 leading-relaxed text-sm">
-              Perusahaan jasa kalibrasi alat kesehatan yang berkomitmen 
-              menghadirkan layanan profesional, akurat, dan terpercaya 
+              Perusahaan jasa kalibrasi alat kesehatan yang berkomitmen
+              menghadirkan layanan profesional, akurat, dan terpercaya
               sesuai standar mutu nasional dan internasional.
             </p>
           </div>
 
           {/* NAVIGATION */}
           <div>
-            <h4 className="text-white font-semibold mb-4">
-              Navigasi
-            </h4>
+            <h4 className="text-white font-semibold mb-4">Navigasi</h4>
             <ul className="space-y-3 text-gray-400 text-sm">
               {navItems.map((item) => (
                 <li key={item}>
-                  <Link
-                    href={getHref(item)}
-                    scroll={true}
+                  <button
+                    onClick={() => scrollTo(item)}
                     className="hover:text-white transition"
                   >
                     {item}
-                  </Link>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -55,13 +77,21 @@ export default function Footer() {
 
           {/* CONTACT */}
           <div>
-            <h4 className="text-white font-semibold mb-4">
-              Kontak
-            </h4>
+            <h4 className="text-white font-semibold mb-4">Kontak</h4>
             <ul className="space-y-3 text-gray-400 text-sm leading-relaxed">
-              <li>Email: calibrationaishy@gmail.com</li>
-              <li>Telp: 0811-683-4151, 0822-6701-6423</li>
-              <li>Alamat:  Kajhu, Kec. Baitussalam, Kabupaten Aceh Besar, Aceh</li>
+              <li>
+                Email:{" "}
+                <a
+                  href="mailto:calibrationaishy@gmail.com"
+                  className="hover:text-white"
+                >
+                  calibrationaishy@gmail.com
+                </a>
+              </li>
+              <li>Telp: 0811 683 4151 – 0822 6701 6423</li>
+              <li>
+                Alamat: Kajhu, Kec. Baitussalam, Kabupaten Aceh Besar, Aceh
+              </li>
             </ul>
           </div>
 

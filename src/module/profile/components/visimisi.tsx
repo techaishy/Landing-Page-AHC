@@ -43,7 +43,7 @@ export default function VisiMisi() {
             viewport={{ once: true }}
             className="bg-white/4 backdrop-blur-2xl border border-white/10 
                        rounded-3xl p-8 md:p-10 
-                       shadow-[0_20px_60px_rgba(0,0,0,0.35)]"
+                       shadow-[0_20px_60px_rgba(0,0,0,0.35)] "
           >
             <h3 className="text-2xl font-semibold text-white mb-6">
               Visi
@@ -70,18 +70,18 @@ export default function VisiMisi() {
               Misi
             </h3>
 
-            <ul className="space-y-4 text-gray-300 leading-relaxed">
+            <ul className="space-y-4 list-disc   text-gray-300 leading-relaxed">
               <li>
-                • Memberikan layanan kalibrasi yang akurat dan sesuai standar regulasi.
+                Memberikan layanan kalibrasi yang akurat dan sesuai standar regulasi.
               </li>
               <li>
-                • Menjaga konsistensi kualitas melalui sistem kerja terstruktur.
+                Menjaga konsistensi kualitas melalui sistem kerja terstruktur.
               </li>
               <li>
-                • Meningkatkan kompetensi tenaga ahli secara berkelanjutan.
+                Meningkatkan kompetensi tenaga ahli secara berkelanjutan.
               </li>
               <li>
-                • Membangun kemitraan jangka panjang dengan fasilitas kesehatan.
+                Membangun kemitraan jangka panjang dengan fasilitas kesehatan.
               </li>
             </ul>
           </motion.div>

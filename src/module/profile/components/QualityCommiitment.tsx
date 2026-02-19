@@ -36,7 +36,7 @@ export default function QualityCommitment() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           viewport={{ once: true }}
-          className="max-w-3xl"
+          className="max-w-3xl text-center md:text-left "
         >
           <h2 className="text-3xl md:text-4xl font-semibold text-white">
             Komitmen Mutu
@@ -77,20 +77,39 @@ export default function QualityCommitment() {
               desc: "Mengutamakan kepuasan pelanggan melalui pelayanan yang transparan, responsif, dan bertanggung jawab.",
             },
           ].map((itemData, index) => (
-            <motion.div
-              key={index}
-              variants={item}
-              className="p-6 border border-white/10 rounded-xl 
-                         hover:-translate-y-1 
-                         transition-transform duration-300"
-            >
-              <h3 className="text-lg font-semibold text-white">
-                {itemData.title}
-              </h3>
-              <p className="mt-3 text-gray-400 text-sm leading-relaxed">
-                {itemData.desc}
-              </p>
-            </motion.div>
+          <motion.div
+  key={index}
+  variants={item}
+  className="
+    group relative p-6
+    rounded-2xl
+    bg-white/5 backdrop-blur-xl
+    border border-white/15
+    shadow-[0_20px_60px_rgba(0,0,0,0.45)]
+    transition-all duration-300
+    hover:-translate-y-2 hover:shadow-[0_30px_80px_rgba(0,0,0,0.6)]
+  "
+>
+  {/* glow accent */}
+  <div
+    className="
+      pointer-events-none absolute inset-0 rounded-2xl
+      opacity-0 group-hover:opacity-100
+      transition
+      bg-linear-to-br from-indigo-500/20 via-transparent to-transparent
+      blur-xl
+    "
+  />
+
+  <h3 className="relative text-lg font-semibold text-white">
+    {itemData.title}
+  </h3>
+
+  <p className="relative mt-3 text-gray-300 text-sm leading-relaxed">
+    {itemData.desc}
+  </p>
+</motion.div>
+
           ))}
 
         </motion.div>

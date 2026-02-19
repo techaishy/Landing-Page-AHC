@@ -34,10 +34,16 @@ export default function Services() {
     mouseY.set(e.clientY / window.innerHeight);
   }
   return (
-    <section id="layanan" onMouseMove={handleMouseMove} className="relative py-32 px-6 overflow-hidden bg-[#070b16]">
+    <section id="layanan"  onMouseMove={typeof window !== "undefined" && window.innerWidth > 768 ? handleMouseMove : undefined} className="relative py-20 md:py-32 px-5 sm:px-6 overflow-hidden"
+>
 
-      <div className="absolute inset-0 -z-10 
-        bg-linear-to-b from-black via-[#090c17] to-black" />
+      <div className="
+  absolute top-[30%] right-[-10%] -z-10
+  w-[70vw] h-[70vw]
+  md:w-105 md:h-105
+  blur-[120px] md:blur-[180px]
+  bg-yellow-500/15 rounded-full
+" />
 
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
@@ -98,7 +104,8 @@ export default function Services() {
         </motion.p>
 
         {/* Cards */}
-        <div className="grid md:grid-cols-3 gap-10 mt-20">
+        <div className="grid gap-8 sm:gap-10 md:grid-cols-3 mt-16 md:mt-20"
+>
           {services.map((item, i) => {
             const Icon = item.icon;
             return (
@@ -112,7 +119,7 @@ export default function Services() {
                 className="group relative rounded-2xl 
                   bg-white/5 backdrop-blur-xl border border-white/10
                   p-8 shadow-[0_20px_60px_rgba(0,0,0,0.35)]
-                  transition-all"
+                  transition-all md:hover:-translate-y-2"
               >
                 {/* hover glow */}
                 <div className="absolute inset-0 rounded-2xl opacity-0 
