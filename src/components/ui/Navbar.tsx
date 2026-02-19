@@ -60,18 +60,19 @@ const scrollTo = (item: string) => {
         <div
           className="h-16 flex items-center justify-between rounded-2xl
           bg-white/5 backdrop-blur-xl border border-white/10
-          shadow-[0_8px_30px_rgba(0,0,0,0.25)] px-6"
+          shadow-[0_8px_30px_rgba(0,0,0,0.25)] px-4 sm:px-6"
         >
           {/* LOGO */}
           <button
             onClick={() => scrollTo("Beranda")}
-            className="flex items-center gap-4 text-white font-semibold cursor-pointer hover:text-indigo-400"
+            className="flex items-center gap-4 text-white font-semibold cursor-pointer hover:text-indigo-400/90 transition"
           >
             <img src="/LOGO.png" alt="Logo AISHY" className="h-10 w-auto" />
             <div className="w-px h-8 bg-white/30" />
-            <span className="text-sm leading-tight tracking-wide">
-              PT. AISHY HEALTH <br /> CALIBRATION
-            </span>
+           <span className="text-sm leading-tight tracking-wide text-left block">
+  PT. AISHY HEALTH <br /> CALIBRATION
+</span>
+
           </button>
 
           {/* NAV DESKTOP */}

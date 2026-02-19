@@ -1,8 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 
 export default function Hero() {
+  const router = useRouter();
+
+  const handleConsultationClick = () => {
+    router.push("/konsultasi");
+  };
   return (
     <section id="#" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#070b16]">
    
@@ -96,6 +102,7 @@ export default function Hero() {
           </motion.p>
 
           {/* CTA */}
+          
           <motion.button
             whileHover={{ scale: 1.06 }}
             animate={{
@@ -112,6 +119,7 @@ export default function Hero() {
             }}
             className="mt-8 w-fit bg-blue-600 hover:bg-blue-500 
             text-white py-3 px-7 rounded-xl"
+            onClick={handleConsultationClick}
           >
             Konsultasi Sekarang →
           </motion.button>

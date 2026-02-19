@@ -59,7 +59,7 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3 text-gray-400 text-sm leading-relaxed">
               <li>Email: calibrationaishy@gmail.com</li>
-              <li>Telp: +62 8xx xxxx xxxx</li>
+              <li>Telp: 0811 683 4151-0822 6701 6423</li>
               <li>Alamat:  Kajhu, Kec. Baitussalam, Kabupaten Aceh Besar, Aceh</li>
             </ul>
           </div>
