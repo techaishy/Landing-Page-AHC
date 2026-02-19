@@ -78,7 +78,7 @@ export default function About() {
               bg-linear-to-br from-yellow-500/20 to-transparent blur-xl -z-10" />
             
             <img
-              src="https://images.unsplash.com/photo-1521791055366-0d553872125f"
+              src="/assets/2.webp"
               alt="Tentang Perusahaan"
              className="
   rounded-2xl shadow-2xl w-full object-cover
