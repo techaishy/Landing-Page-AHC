@@ -3,9 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
 
   return (
     <motion.header
@@ -29,6 +32,36 @@ export default function Navbar() {
           </div>
 
           <nav className="hidden md:flex items-center gap-8">
+  {["Beranda", "Tentang Kami", "Layanan", "Kontak", "Kuesioner"].map(
+    (item) => {
+      let href = "";
+
+      if (item === "Kuesioner") {
+        href = "/kuesioner";
+      } else {
+        const section = item.toLowerCase().replace(/\s/g, "");
+        href = pathname === "/" ? `#${section}` : `/#${section}`;
+      }
+
+      return (
+        <Link
+          key={item}
+          href={href}
+          className="relative text-sm text-gray-200 hover:text-white transition group"
+        >
+          {item}
+          <span
+            className="absolute -bottom-1 left-0 w-0 h-0.5
+            bg-blue-400 transition-all group-hover:w-full"
+          />
+        </Link>
+      );
+    }
+  )}
+</nav>
+
+
+          {/* <nav className="hidden md:flex items-center gap-8">
             {["Beranda", "Tentang Kami", "Layanan", "Kontak", "Kuesioner"].map(
               (item) => {
                 const href =
@@ -50,7 +83,7 @@ export default function Navbar() {
                 );
               },
             )}
-          </nav>
+          </nav> */}
 
           <button
             onClick={() => setOpen(!open)}
