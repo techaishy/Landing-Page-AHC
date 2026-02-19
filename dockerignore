@@ -1,0 +1,22 @@
+# dependencies
+node_modules
+
+# build output (dibuild ulang di Docker)
+.next
+
+# git
+.git
+.gitignore
+
+# env files
+.env
+.env.*
+
+# logs
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
