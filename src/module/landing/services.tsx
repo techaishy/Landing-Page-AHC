@@ -99,8 +99,7 @@ export default function Services() {
           viewport={{ once: true }}
           className="mt-4 text-center text-gray-400 max-w-2xl mx-auto"
         >
-          Solusi teknologi dan layanan profesional untuk mendukung pertumbuhan
-          dan keandalan operasional perusahaan Anda.
+          Layanan kalibrasi alat kesehatan yang presisi dan sesuai standar regulasi untuk menjamin akurasi, keselamatan, dan kualitas layanan medis Anda.
         </motion.p>
 
         {/* Cards */}
