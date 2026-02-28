@@ -96,15 +96,12 @@ export default function About() {
 
           >
             <p className="text-gray-300 text-lg leading-relaxed">
-              Kami adalah perusahaan yang bergerak dalam layanan kalibrasi alat
-              kesehatan, berkomitmen memberikan hasil yang akurat, terpercaya,
-              dan sesuai standar nasional maupun internasional.
-            </p>
+  Kami adalah perusahaan penyedia layanan kalibrasi alat kesehatan yang berfokus pada akurasi, kepatuhan regulasi, dan keandalan hasil pengujian sesuai standar nasional dan internasional.
+</p>
 
-            <p className="text-gray-300 text-lg leading-relaxed mt-4">
-              Dengan dukungan tenaga ahli dan peralatan modern, kami memastikan
-              setiap perangkat medis bekerja optimal dan aman digunakan.
-            </p>
+<p className="text-gray-300 text-lg leading-relaxed mt-4">
+  Setiap proses dilakukan secara sistematis dan terdokumentasi untuk memastikan perangkat medis berfungsi optimal, aman digunakan, serta siap mendukung pelayanan kesehatan yang berkualitas.
+</p>
 
             <motion.button
               whileHover={{ scale: 1.05 }}

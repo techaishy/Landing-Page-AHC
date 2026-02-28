@@ -13,20 +13,18 @@ export default function Hero() {
   return (
     <section
       id="#"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#070b16]"
+      className="relative min-h-svh md:min-h-screen flex items-center justify-center overflow-hidden bg-[#070b16] py-24 md:py-0"
     >
       {/* BACKGROUND */}
       <div className="absolute inset-0 z-0 bg-linear-to-br from-indigo-900/10 via-slate-900 to-black" />
 
       <motion.div
-        className="
-          absolute top-[-30%] left-1/2 -translate-x-1/2
-          w-[120vw] h-[120vw]
-          sm:w-[90vw] sm:h-[90vw]
-          md:w-200 md:h-200
-          bg-indigo-600/20 blur-[120px] sm:blur-[140px]
-          rounded-full z-0
-        "
+        className="absolute top-[-30%] left-1/2 -translate-x-1/2
+        w-[120vw] h-[120vw]
+        sm:w-[90vw] sm:h-[90vw]
+        md:w-200 md:h-200
+        bg-indigo-600/20 blur-[120px] sm:blur-[140px]
+        rounded-full z-0"
         animate={{ x: [-60, 60, -60], y: [0, 40, 0] }}
         transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -35,7 +33,7 @@ export default function Hero() {
       <div className="absolute inset-0 z-0 opacity-[0.04] bg-[url('/noise.png')]" />
 
       {/* CONTENT */}
-      <div className="relative z-10 max-w-6xl mx-auto min-h-screen grid md:grid-cols-2 gap-12 px-6 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 px-6 items-center">
 
         {/* TEXT COLUMN */}
         <motion.div
@@ -49,19 +47,12 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="
-              mt-4 sm:mt-0
-              text-3xl sm:text-4xl md:text-5xl
-              font-bold leading-tight tracking-tight
-              text-left
-            "
+            className="mt-6 md:mt-0 text-2xl sm:text-3xl md:text-5xl font-bold leading-snug md:leading-tight tracking-tight text-left"
           >
             <motion.span
-              className="
-                block text-transparent bg-clip-text
-                bg-linear-to-r from-white via-[#93c5fd] to-white
-                bg-size-[300%_300%]
-              "
+              className="block text-transparent bg-clip-text
+              bg-linear-to-r from-white via-[#93c5fd] to-white
+              bg-size-[300%_300%]"
               animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             >
@@ -69,11 +60,9 @@ export default function Hero() {
             </motion.span>
 
             <motion.span
-              className="
-                block mt-2 text-transparent bg-clip-text
-                bg-linear-to-r from-white via-[#60a5fa] to-white
-                bg-size-[300%_300%]
-              "
+              className="block mt-2 text-transparent bg-clip-text
+              bg-linear-to-r from-white via-[#60a5fa] to-white
+              bg-size-[300%_300%]"
               animate={{ backgroundPosition: ["100% 50%", "0% 50%", "100% 50%"] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             >
@@ -81,75 +70,118 @@ export default function Hero() {
             </motion.span>
           </motion.h1>
 
-          {/* IMAGE — MOBILE ONLY */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: "easeOut" }}
-            className="relative my-6 md:hidden"
-          >
-            <motion.div
-              className="absolute -inset-1 rounded-2xl bg-linear-to-r from-indigo-500/40 to-blue-500/30 blur-xl"
-              animate={{ opacity: [0.4, 0.7, 0.4] }}
-              transition={{ duration: 4, repeat: Infinity }}
-            />
-
-            <motion.img
-              src="https://images.unsplash.com/photo-1521791055366-0d553872125f"
-              alt="Corporate"
-              className="relative rounded-2xl shadow-2xl w-full max-h-72 object-cover"
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </motion.div>
-
           {/* DESCRIPTION */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="
-              text-gray-300 mt-4 text-base sm:text-lg
-              max-w-xl text-left
-              mx-auto md:mx-0
-            "
+            className="text-gray-300 mt-6 text-base sm:text-lg max-w-xl"
           >
-            Solusi kalibrasi alat kesehatan yang presisi untuk mendukung
-            operasional fasilitas kesehatan Anda.
+            Melayani rumah sakit, klinik, puskesmas, dan laboratorium
+            dengan standar mutu ISO 17025, teknisi berpengalaman,
+            serta laporan sertifikat resmi yang terverifikasi.
           </motion.p>
 
+          {/* IMAGE — MOBILE */}
+<motion.div
+  initial={{ opacity: 0, y: 30 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.9 }}
+  className="relative my-10 md:hidden"
+>
+  <motion.div
+    className="absolute -inset-1 rounded-3xl bg-linear-to-r from-indigo-500/40 to-blue-500/30 blur-xl"
+    animate={{ opacity: [0.4, 0.7, 0.4] }}
+    transition={{ duration: 4, repeat: Infinity }}
+  />
+
+  <motion.img
+    src="https://images.unsplash.com/photo-1521791055366-0d553872125f"
+    alt="Corporate"
+    className="relative rounded-3xl shadow-2xl w-full max-h-72 object-cover"
+    animate={{ y: [0, -8, 0] }}
+    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+  />
+</motion.div>
+
           {/* CTA */}
-          <motion.button
-            whileHover={{ scale: 1.06 }}
-            animate={{
-              boxShadow: [
-                "0 0 0 rgba(59,130,246,0)",
-                "0 0 35px rgba(59,130,246,0.45)",
-                "0 0 0 rgba(59,130,246,0)",
-              ],
+          <div className="mt-8 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+            <motion.a
+              whileHover={{ scale: 1.06 }}
+              animate={{
+                boxShadow: [
+                  "0 0 0 rgba(59,130,246,0)",
+                  "0 0 35px rgba(59,130,246,0.45)",
+                  "0 0 0 rgba(59,130,246,0)",
+                ],
+              }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              href="https://wa.me/6282267016423?text=Halo%20PT.%20Aishy%20Health%20Calibration,%20saya%20ingin%20konsultasi%20kalibrasi%20alat%20kesehatan."
+              target="_blank"
+              rel="noopener noreferrer"
+             className="w-full sm:w-auto text-center bg-blue-600 hover:bg-blue-500 text-white py-3.5 px-8 rounded-xl text-base font-medium flex items-center justify-center"
+            >
+              Konsultasi Gratis
+            </motion.a>
+
+            <motion.button
+              whileHover={{ scale: 1.06 }}
+              className="w-full sm:w-auto border border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-black transition py-3.5 px-8 rounded-xl text-base font-medium"
+              onClick={handleConsultationClick}
+            >
+              Minta Penawaran
+            </motion.button>
+          </div>
+
+          {/* TRUST BADGE */}
+          {/* <motion.div
+            initial="hidden"
+            animate="show"
+            variants={{
+              hidden: {},
+              show: { transition: { staggerChildren: 0.15 } },
             }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            className="
-              mt-8 w-fit
-              bg-blue-600 hover:bg-blue-500
-              text-white py-3 px-7 rounded-xl
-              mx-auto md:mx-0
-            "
-            onClick={handleConsultationClick}
+            className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-5 max-w-2xl"
           >
-            Konsultasi Sekarang →
-          </motion.button>
+            {[
+              { title: "ISO 17025", desc: "Standar Internasional" },
+              { title: "Fast Response", desc: "< 24 Jam" },
+              { title: "Sertifikat Resmi", desc: "Terverifikasi" },
+              { title: "Coverage Nasional", desc: "Seluruh Indonesia" },
+            ].map((item, index) => (
+              <motion.div
+                key={index}
+                variants={{
+                  hidden: { opacity: 0, y: 30 },
+                  show: { opacity: 1, y: 0 },
+                }}
+                whileHover={{ y: -6 }}
+                className="relative group"
+              >
+                <div className="absolute inset-0 rounded-2xl bg-linear-to-r from-blue-500/30 via-indigo-500/30 to-blue-500/30 blur-md opacity-0 group-hover:opacity-100 transition duration-500" />
+
+                <div className="relative p-5 rounded-2xl bg-white/4 border border-white/10 backdrop-blur-xl">
+                  <div className="text-blue-400 text-sm font-semibold">
+                    {item.title}
+                  </div>
+                  <div className="text-gray-400 text-xs mt-1">
+                    {item.desc}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div> */}
         </motion.div>
 
-        {/* IMAGE — DESKTOP ONLY */}
+        {/* IMAGE — DESKTOP */}
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.9, ease: "easeOut" }}
-          className="relative hidden md:block"
+          className="relative hidden md:block scale-105"
         >
           <motion.div
-            className="absolute -inset-1 rounded-2xl bg-linear-to-r from-indigo-500/40 to-blue-500/30 blur-xl"
+            className="absolute -inset-1 rounded-3xl bg-linear-to-r from-indigo-500/40 to-blue-500/30 blur-xl"
             animate={{ opacity: [0.4, 0.7, 0.4] }}
             transition={{ duration: 4, repeat: Infinity }}
           />
@@ -157,12 +189,11 @@ export default function Hero() {
           <motion.img
             src="https://images.unsplash.com/photo-1521791055366-0d553872125f"
             alt="Corporate"
-            className="relative rounded-2xl shadow-2xl w-full object-cover"
+            className="relative rounded-3xl shadow-2xl w-full object-cover"
             animate={{ y: [0, -14, 0] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
           />
         </motion.div>
-
       </div>
     </section>
   );

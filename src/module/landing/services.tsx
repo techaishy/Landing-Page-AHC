@@ -34,7 +34,7 @@ export default function Services() {
     mouseY.set(e.clientY / window.innerHeight);
   }
   return (
-    <section id="layanan"  onMouseMove={typeof window !== "undefined" && window.innerWidth > 768 ? handleMouseMove : undefined} className="relative py-20 md:py-32 px-5 sm:px-6 overflow-hidden"
+    <section id="layanankami"  onMouseMove={typeof window !== "undefined" && window.innerWidth > 768 ? handleMouseMove : undefined} className="relative py-20 md:py-32 px-5 sm:px-6 overflow-hidden"
 >
 
       <div className="
