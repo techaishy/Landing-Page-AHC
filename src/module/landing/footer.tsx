@@ -1,37 +1,47 @@
 "use client";
+import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import Link from "next/link";
+import { ChevronRight, ChevronDown } from "lucide-react";
 
 export default function Footer() {
   const pathname = usePathname();
   const router = useRouter();
+  const [showLayanan, setShowLayanan] = useState(false);
 
-  const navItems = ["Beranda", "Tentang Kami", "Layanan", "Kontak", "Kuesioner"];
+  const navItems = [
+    { label: "Beranda" },
+    { label: "Tentang Kami" },
+    {
+      label: "Layanan",
+      children: ["Layanan Kami", "Alat yang Dikalibrasi", "Wilayah Layanan"],
+    },
+    { label: "Kontak" },
+    { label: "Kuesioner" },
+  ];
 
   const scrollTo = (item: string) => {
     const id = item.toLowerCase().replace(/\s/g, "");
 
-    // ROUTE KHUSUS
     if (item === "Kuesioner") {
       router.push("/kuesioner");
       return;
     }
 
-    // JIKA BUKAN DI LANDING PAGE
+    if (item === "Alat yang Dikalibrasi") {
+      router.push("/equipment");
+      return;
+    }
+
     if (pathname !== "/") {
       router.push(id === "beranda" ? "/" : `/#${id}`);
       return;
     }
 
-    // SUDAH DI LANDING PAGE
     window.history.pushState(null, "", id === "beranda" ? "/" : `#${id}`);
-
     if (id === "beranda") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
-      document
-        .getElementById(id)
-        ?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -61,15 +71,45 @@ export default function Footer() {
           {/* NAVIGATION */}
           <div>
             <h4 className="text-white font-semibold mb-4">Navigasi</h4>
-            <ul className="space-y-3 text-gray-400 text-sm">
+            <ul className="space-y-2 text-gray-400 text-sm">
               {navItems.map((item) => (
-                <li key={item}>
-                  <button
-                    onClick={() => scrollTo(item)}
-                    className="hover:text-white transition"
-                  >
-                    {item}
-                  </button>
+                <li key={item.label}>
+                  {item.children ? (
+                    <div>
+                      <button
+                        onClick={() => setShowLayanan(!showLayanan)}
+                        className="flex items-center gap-1.5 text-gray-200 hover:text-white transition font-medium"
+                      >
+                        {item.label}
+                        {showLayanan ? (
+                          <ChevronDown className="w-3.5 h-3.5" />
+                        ) : (
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        )}
+                      </button>
+                      {showLayanan && (
+                        <ul className="mt-3 space-y-3 pl-4 border-l border-white/10">
+                          {item.children.map((child) => (
+                            <li key={child}>
+                              <button
+                                onClick={() => scrollTo(child)}
+                                className="text-gray-400 hover:text-white transition text-sm"
+                              >
+                                {child}
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ) : (
+                    <button
+                      onClick={() => scrollTo(item.label)}
+                      className="text-gray-200 hover:text-white transition font-medium"
+                    >
+                      {item.label}
+                    </button>
+                  )}
                 </li>
               ))}
             </ul>

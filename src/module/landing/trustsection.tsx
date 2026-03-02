@@ -85,7 +85,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
             className="text-3xl md:text-4xl font-bold text-gray-100"
           >
             <span className="text-transparent bg-clip-text bg-linear-to-r from-white via-[#93c5fd] to-white bg-size-[300%_300%] animate-[gradient_8s_ease_infinite]">
-              Mengapa Memilih Kami
+             Komitmen Kami
             </span>
           </motion.h2>
 

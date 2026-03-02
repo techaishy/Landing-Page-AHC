@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ArrowRight, FileText, MessageCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 export default function Hero() {
@@ -106,71 +107,132 @@ export default function Hero() {
 
           {/* CTA */}
           <div className="mt-8 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-            <motion.a
-              whileHover={{ scale: 1.06 }}
-              animate={{
-                boxShadow: [
-                  "0 0 0 rgba(59,130,246,0)",
-                  "0 0 35px rgba(59,130,246,0.45)",
-                  "0 0 0 rgba(59,130,246,0)",
-                ],
-              }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              href="https://wa.me/6282267016423?text=Halo%20PT.%20Aishy%20Health%20Calibration,%20saya%20ingin%20konsultasi%20kalibrasi%20alat%20kesehatan."
-              target="_blank"
-              rel="noopener noreferrer"
-             className="w-full sm:w-auto text-center bg-blue-600 hover:bg-blue-500 text-white py-3.5 px-8 rounded-xl text-base font-medium flex items-center justify-center"
-            >
-              Konsultasi Gratis
-            </motion.a>
+           <motion.a
+      href="https://wa.me/6282267016423?text=Halo%20PT.%20Aishy%20Health%20Calibration,%20saya%20ingin%20konsultasi%20kalibrasi%20alat%20kesehatan."
+      target="_blank"
+      rel="noopener noreferrer"
+      whileHover={{ scale: 1.05, y: -2 }}
+      whileTap={{ scale: 0.97 }}
+      className="relative w-full sm:w-auto inline-flex items-center justify-center gap-3 py-3.5 px-8 rounded-xl font-semibold text-white overflow-hidden"
+      style={{
+        background: "linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #1e40af 100%)",
+        backgroundSize: "300% 300%",
+        boxShadow: "0 4px 20px rgba(37,99,235,0.35), 0 0 0 1px rgba(59,130,246,0.2)",
+      }}
+    >
+      {/* Animated gradient shift */}
+      <motion.div
+        className="absolute inset-0"
+        style={{
+          background: "linear-gradient(135deg, #1e40af 0%, #3b82f6 45%, #2563eb 100%)",
+          backgroundSize: "300% 300%",
+        }}
+        animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+      />
 
-            <motion.button
-              whileHover={{ scale: 1.06 }}
-              className="w-full sm:w-auto border border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-black transition py-3.5 px-8 rounded-xl text-base font-medium"
-              onClick={handleConsultationClick}
-            >
-              Minta Penawaran
-            </motion.button>
+      {/* Shine sweep */}
+      <motion.div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.2) 50%, transparent 80%)",
+        }}
+        animate={{ x: ["-120%", "220%"] }}
+        transition={{ duration: 1.8, repeat: Infinity, repeatDelay: 1.5, ease: "easeInOut" }}
+      />
+
+      {/* Pulse ring */}
+      <motion.div
+        className="absolute inset-0 rounded-xl pointer-events-none"
+        animate={{
+          boxShadow: [
+            "0 0 0 0px rgba(59,130,246,0.5)",
+            "0 0 0 9px rgba(59,130,246,0)",
+          ],
+        }}
+        transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }}
+      />
+
+      {/* Icon bounce */}
+      <motion.span
+        className="relative z-10"
+        animate={{ scale: [1, 1.2, 1] }}
+        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <MessageCircle size={16} strokeWidth={2} />
+      </motion.span>
+
+      <span className="relative z-10 tracking-wide text-base">Konsultasi Gratis</span>
+
+      {/* Arrow */}
+      <motion.span
+        className="relative z-10"
+        animate={{ x: [0, 4, 0] }}
+        transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <ArrowRight size={15} strokeWidth={2.5} />
+      </motion.span>
+    </motion.a>
+
+           <motion.button
+      onClick={handleConsultationClick}
+      whileHover={{ scale: 1.05, y: -2 }}
+      whileTap={{ scale: 0.97 }}
+      className="relative w-full sm:w-auto inline-flex items-center justify-center gap-3 py-3.5 px-8 rounded-xl font-semibold text-base overflow-hidden"
+      style={{
+        background: "rgba(59,130,246,0.06)",
+        border: "1px solid rgba(59,130,246,0.35)",
+        color: "rgba(147,197,253,0.9)",
+      }}
+    >
+      {/* Hover fill layer */}
+      <motion.div
+        className="absolute inset-0 pointer-events-none"
+        initial={{ opacity: 0 }}
+        whileHover={{ opacity: 1 }}
+        style={{ background: "rgba(59,130,246,0.1)" }}
+        transition={{ duration: 0.2 }}
+      />
+
+      {/* Animated border glow */}
+      <motion.div
+        className="absolute inset-0 rounded-xl pointer-events-none"
+        animate={{
+          boxShadow: [
+            "0 0 0px rgba(59,130,246,0)",
+            "0 0 14px rgba(59,130,246,0.25)",
+            "0 0 0px rgba(59,130,246,0)",
+          ],
+        }}
+        transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+      />
+
+      {/* Subtle shine sweep */}
+      <motion.div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(105deg, transparent 25%, rgba(147,197,253,0.1) 50%, transparent 75%)",
+        }}
+        animate={{ x: ["-120%", "220%"] }}
+        transition={{ duration: 2, repeat: Infinity, repeatDelay: 2, ease: "easeInOut" }}
+      />
+
+      {/* Icon */}
+      <motion.span
+        className="relative z-10"
+        animate={{ rotate: [0, -8, 8, 0] }}
+        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", repeatDelay: 1 }}
+      >
+        <FileText size={16} strokeWidth={2} />
+      </motion.span>
+
+      <span className="relative z-10 tracking-wide">Minta Penawaran</span>
+    </motion.button>
           </div>
 
-          {/* TRUST BADGE */}
-          {/* <motion.div
-            initial="hidden"
-            animate="show"
-            variants={{
-              hidden: {},
-              show: { transition: { staggerChildren: 0.15 } },
-            }}
-            className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-5 max-w-2xl"
-          >
-            {[
-              { title: "ISO 17025", desc: "Standar Internasional" },
-              { title: "Fast Response", desc: "< 24 Jam" },
-              { title: "Sertifikat Resmi", desc: "Terverifikasi" },
-              { title: "Coverage Nasional", desc: "Seluruh Indonesia" },
-            ].map((item, index) => (
-              <motion.div
-                key={index}
-                variants={{
-                  hidden: { opacity: 0, y: 30 },
-                  show: { opacity: 1, y: 0 },
-                }}
-                whileHover={{ y: -6 }}
-                className="relative group"
-              >
-                <div className="absolute inset-0 rounded-2xl bg-linear-to-r from-blue-500/30 via-indigo-500/30 to-blue-500/30 blur-md opacity-0 group-hover:opacity-100 transition duration-500" />
-
-                <div className="relative p-5 rounded-2xl bg-white/4 border border-white/10 backdrop-blur-xl">
-                  <div className="text-blue-400 text-sm font-semibold">
-                    {item.title}
-                  </div>
-                  <div className="text-gray-400 text-xs mt-1">
-                    {item.desc}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div> */}
+  
         </motion.div>
 
         {/* IMAGE — DESKTOP */}

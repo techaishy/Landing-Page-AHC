@@ -19,13 +19,19 @@ export default function Navbar() {
     { label: "Tentang Kami" },
     {
       label: "Layanan",
-      children: ["Layanan Kami", "Alat yang Dikalibrasi", "Wilayah Layanan"],
+      children: [
+          "Layanan Kami",       
+      "Alur Layanan",        
+      "Alat yang Dikalibrasi",
+      "Mitra Layanan",       
+      "Wilayah Layanan",
+      ],
     },
     { label: "Kontak" },
     { label: "Kuesioner" },
+    { label: "FAQ" },
   ];
 
-  // Close desktop dropdown when click outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -37,11 +43,18 @@ export default function Navbar() {
     };
 
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    return () =>
+      document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const navigateTo = (item: string) => {
     const id = item.toLowerCase().replace(/\s/g, "");
+
+    if (item === "FAQ") {
+      router.push("/faq");
+      setOpen(false);
+      return;
+    }
 
     if (item === "Alat yang Dikalibrasi") {
       router.push("/equipment");
@@ -77,11 +90,11 @@ export default function Navbar() {
       transition={{ duration: 0.6 }}
       className="fixed top-4 left-0 right-0 z-50"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 relative">
         <div
           className="h-14 sm:h-16 flex items-center justify-between rounded-2xl
-        bg-white/5 backdrop-blur-xl border border-white/10
-        shadow-[0_8px_30px_rgba(0,0,0,0.25)] px-4 sm:px-6"
+          bg-white/5 backdrop-blur-xl border border-white/10
+          shadow-[0_8px_30px_rgba(0,0,0,0.25)] px-4 sm:px-6"
         >
           {/* LOGO */}
           <button
@@ -96,14 +109,17 @@ export default function Navbar() {
           </button>
 
           {/* DESKTOP NAV */}
-          <nav ref={dropdownRef} className="hidden md:flex items-center gap-8">
+          <nav
+            ref={dropdownRef}
+            className="hidden md:flex items-center gap-8"
+          >
             {navItems.map((item) => (
               <div key={item.label} className="relative">
                 <button
                   onClick={() => {
                     if (item.children) {
                       setActiveDropdown(
-                        activeDropdown === item.label ? null : item.label,
+                        activeDropdown === item.label ? null : item.label
                       );
                     } else {
                       navigateTo(item.label);
@@ -116,10 +132,10 @@ export default function Navbar() {
                   {item.children && (
                     <motion.div
                       animate={{
-                        rotate: activeDropdown === item.label ? 90 : 0,
+                        rotate:
+                          activeDropdown === item.label ? 90 : 0,
                       }}
                       transition={{ duration: 0.2 }}
-                      className="flex items-center"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </motion.div>
@@ -127,44 +143,40 @@ export default function Navbar() {
                 </button>
 
                 <AnimatePresence>
-                  {item.children && activeDropdown === item.label && (
-                    <motion.ul
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 8 }}
-                      transition={{ duration: 0.2 }}
-                      className="
-    absolute left-1/2 -translate-x-1/2
-    top-full mt-2
-    w-56
-    rounded-lg
-    bg-[#0B1120]
-    border border-white/20
-    shadow-xl
-    py-2
-    z-50
-  "
-                    >
-                      {item.children.map((child) => (
-                        <li key={child} className="px-2 py-1">
-                          <button
-                            onClick={() => navigateTo(child)}
-                            className="
-      w-full text-left
-      px-4 py-3
-      rounded-md
-      text-sm
-      text-white
-      transition-colors duration-200
-      hover:bg-blue-500
-    "
-                          >
-                            {child}
-                          </button>
-                        </li>
-                      ))}
-                    </motion.ul>
-                  )}
+                  {item.children &&
+                    activeDropdown === item.label && (
+                      <motion.ul
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 8 }}
+                        transition={{ duration: 0.2 }}
+                        className="absolute left-1/2 -translate-x-1/2
+                        top-full mt-3
+                        w-56
+                        rounded-xl
+                        bg-[#0B1120]
+                        border border-slate-700
+                        shadow-2xl
+                        py-2 isolate
+                      "
+                      style={{ backgroundColor: '#0B1120' }}
+                      >
+                        
+                        {item.children.map((child) => (
+                          <li key={child} className="px-2 py-1">
+                            <button
+                              onClick={() => navigateTo(child)}
+                              className="w-full text-left px-4 py-2 rounded-md
+                              text-sm text-white
+                              transition-colors duration-200
+                              hover:bg-blue-500"
+                            >
+                              {child}
+                            </button>
+                          </li>
+                        ))}
+                      </motion.ul>
+                    )}
                 </AnimatePresence>
               </div>
             ))}
@@ -198,7 +210,9 @@ export default function Navbar() {
                   onClick={() => {
                     if (item.children) {
                       setMobileDropdown(
-                        mobileDropdown === item.label ? null : item.label,
+                        mobileDropdown === item.label
+                          ? null
+                          : item.label
                       );
                     } else {
                       navigateTo(item.label);
@@ -211,10 +225,10 @@ export default function Navbar() {
                   {item.children && (
                     <motion.div
                       animate={{
-                        rotate: mobileDropdown === item.label ? 90 : 0,
+                        rotate:
+                          mobileDropdown === item.label ? 90 : 0,
                       }}
                       transition={{ duration: 0.2 }}
-                      className="flex items-center"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </motion.div>
@@ -222,25 +236,29 @@ export default function Navbar() {
                 </button>
 
                 <AnimatePresence>
-                  {item.children && mobileDropdown === item.label && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="mt-2 ml-4 space-y-2 overflow-hidden"
-                    >
-                      {item.children.map((child) => (
-                        <button
-                          key={child}
-                          onClick={() => navigateTo(child)}
-                          className="block w-full text-left text-sm text-gray-400 hover:text-white transition"
-                        >
-                          {child}
-                        </button>
-                      ))}
-                    </motion.div>
-                  )}
+                  {item.children &&
+                    mobileDropdown === item.label && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{
+                          opacity: 1,
+                          height: "auto",
+                        }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="mt-2 ml-4 space-y-2 overflow-hidden"
+                      >
+                        {item.children.map((child) => (
+                          <button
+                            key={child}
+                            onClick={() => navigateTo(child)}
+                            className="block w-full text-left text-sm text-gray-400 hover:text-white transition"
+                          >
+                            {child}
+                          </button>
+                        ))}
+                      </motion.div>
+                    )}
                 </AnimatePresence>
               </div>
             ))}

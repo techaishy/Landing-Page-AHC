@@ -108,8 +108,8 @@ export default function About() {
               whileTap={{ scale: 0.95 }}
               onClick={() => window.location.href = "/profile"}
               className="group mt-10 inline-flex items-center gap-2
-                rounded-xl bg-linear-to-r from-yellow-500 to-yellow-400
-                px-6 py-3 text-sm font-semibold text-black
+                rounded-xl bg-linear-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500  shadow-blue-500/20
+                px-6 py-3 text-sm font-semibold text-gray-100
                 shadow-[0_10px_30px_rgba(234,179,8,0.35)]
                 transition-all"
             >

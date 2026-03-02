@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import TargetCard from "@/components/ui/TargetCard";
-import { Hospital, Building2, Microscope, Stethoscope, HeartPulse } from "lucide-react";
+import { Hospital, Building2, Microscope, Stethoscope, HeartPulse, Landmark } from "lucide-react";
 
 export default function TargetMarketSection() {
   const markets = [
@@ -31,10 +31,15 @@ export default function TargetMarketSection() {
       title: "Praktik Mandiri",
       desc: "Solusi kalibrasi fleksibel untuk dokter dan tenaga medis praktik mandiri.",
     },
+    {
+      icon: Landmark,
+      title: "Institusi Pemerintah",
+      desc: "Mendukung program kalibrasi alat kesehatan untuk Dinas Kesehatan dan fasilitas layanan di bawah naungannya.",
+    }
   ];
 
   return (
-    <section className="relative py-24 md:py-32 px-6 overflow-hidden bg-[#060a14]">
+    <section id="mitralayanan" className="relative py-24 md:py-32 px-6 overflow-hidden bg-[#060a14]">
 
       {/* subtle glow background */}
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.08),transparent_60%)]" />

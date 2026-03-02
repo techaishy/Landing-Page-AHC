@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
 
 interface Props {
   icon: any;
@@ -19,16 +20,29 @@ export default function EquipmentCard({
   onActivate,
   onDeactivate,
 }: Props) {
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+
+  useEffect(() => {
+    const hasHover = window.matchMedia("(hover: hover)").matches;
+    setIsTouchDevice(!hasHover);
+  }, []);
+
+  const handleClick = () => {
+    if (isTouchDevice) {
+      isActive ? onDeactivate() : onActivate();
+    }
+  };
+
   return (
     <motion.div
       variants={{
         hidden: { opacity: 0, y: 40 },
         show: { opacity: 1, y: 0 },
       }}
-      whileHover={{ y: -6 }}
-      onHoverStart={onActivate}     // Desktop hover
-      onHoverEnd={onDeactivate}     // Auto close when leaving
-      onClick={onActivate}          // Mobile + Desktop click
+      whileHover={!isTouchDevice ? { y: -6 } : {}}
+      onHoverStart={!isTouchDevice ? onActivate : undefined}
+      onHoverEnd={!isTouchDevice ? onDeactivate : undefined}
+      onClick={handleClick}
       className="relative cursor-pointer"
     >
       {/* Glow */}
