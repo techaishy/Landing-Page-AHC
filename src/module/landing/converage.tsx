@@ -15,7 +15,7 @@ export default function CoverageSection() {
     {
       icon: MapPin,
       title: "Area Layanan Utama",
-      desc: "Fokus layanan aktif di Pulau Jawa dan sekitarnya dengan dukungan teknisi lapangan.",
+      desc: "Fokus layanan aktif di Pulau Sumatra dan sekitarnya dengan dukungan teknisi lapangan.",
     },
     {
       icon: Truck,

@@ -9,14 +9,22 @@ export default function Footer() {
   const [showLayanan, setShowLayanan] = useState(false);
 
   const navItems = [
-    { label: "Beranda" },
+     { label: "Beranda" },
     { label: "Tentang Kami" },
     {
       label: "Layanan",
-      children: ["Layanan Kami", "Alat yang Dikalibrasi", "Wilayah Layanan"],
+      children: [
+          "Layanan Kami",       
+      "Alur Layanan",        
+      "Alat yang Dikalibrasi",
+      "Mitra Layanan",       
+      "Wilayah Layanan",
+      ],
     },
+    { label: "Lokasi" },
     { label: "Kontak" },
     { label: "Kuesioner" },
+    { label: "FAQ" },
   ];
 
   const scrollTo = (item: string) => {
