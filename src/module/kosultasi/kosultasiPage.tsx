@@ -322,7 +322,7 @@ export default function KonsultasiPage() {
                     </>
                   ) : (
                     <>
-                      <Send size={14} />
+                  
                       Kirim Permintaan
                       <motion.span
                         animate={{ x: [0, 3, 0] }}

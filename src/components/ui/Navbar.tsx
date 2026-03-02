@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
 import { ChevronRight } from "lucide-react";
+import { label } from "framer-motion/client";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -27,6 +28,7 @@ export default function Navbar() {
       "Wilayah Layanan",
       ],
     },
+    { label: "Lokasi" },
     { label: "Kontak" },
     { label: "Kuesioner" },
     { label: "FAQ" },

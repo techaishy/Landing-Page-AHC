@@ -72,7 +72,7 @@ export default function AlurKerja() {
 ];
 
   return (
-    <section
+    <section id="alurlayanan"
       className="relative py-20 sm:py-28 md:py-32 px-4 sm:px-6 overflow-hidden text-white"
       
     >

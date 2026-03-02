@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function Maps() {
   return (
-    <section className="relative py-24  text-white overflow-hidden">
+    <section id="lokasi" className="relative py-24  text-white overflow-hidden">
       <div className="max-w-6xl mx-auto px-6">
 
         {/* ===== HEADER ===== */}
