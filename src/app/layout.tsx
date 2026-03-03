@@ -45,8 +45,8 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "MedicalBusiness",
               name: "PT Aishy Health Calibration",
-              // url: "https://www.aishyhealthcalibration.com",
-              // image: "https://www.aishyhealthcalibration.com/LOGO.png",
+              url: "https://aishycalibration.com",
+              image: "https://aishycalibration.com/LOGO.png",
               address: {
                 "@type": "PostalAddress",
                 streetAddress: "Kajhu, Kec. Baitussalam, Kabupaten Aceh Besar, Aceh",
