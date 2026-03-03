@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import NavbarWrapper from "@/components/ui/NavbarWrapper";
 import { Inter } from "next/font/google";
-import { url } from "inspector";
+
 
 const inter = Inter({
   subsets: ["latin"],

@@ -30,6 +30,11 @@ export default function Footer() {
   const scrollTo = (item: string) => {
     const id = item.toLowerCase().replace(/\s/g, "");
 
+    if (item === "FAQ") {
+      router.push("/faq");
+      return;
+    }
+
     if (item === "Kuesioner") {
       router.push("/kuesioner");
       return;
