@@ -1,5 +1,5 @@
 "use client";
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { motion, useMotionValue} from "framer-motion";
 import { Activity, FileCheck2, Wrench } from "lucide-react";
 
 const services = [
@@ -24,8 +24,7 @@ export default function Services() {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const x = useTransform(mouseX, [0, 1], [-60, 60]);
-  const y = useTransform(mouseY, [0, 1], [-40, 40]);
+
 
   function handleMouseMove(e: React.MouseEvent) {
     mouseX.set(e.clientX / window.innerWidth);

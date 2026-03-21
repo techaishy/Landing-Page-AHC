@@ -1,9 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ElementType } from "react";
+
 
 interface Props {
-  icon: any;
+  icon: ElementType;
   title: string;
   desc: string;
 }

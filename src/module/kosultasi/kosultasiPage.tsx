@@ -2,7 +2,7 @@
 
 import { motion, Variants, useMotionValue, useTransform, useSpring } from "framer-motion";
 import { useState, useRef, useCallback } from "react";
-import { Send, MessageCircle, CheckCircle, Clock, Award, ShieldCheck, ArrowRight } from "lucide-react";
+import {  MessageCircle, CheckCircle, Clock, Award, ShieldCheck, ArrowRight } from "lucide-react";
 
 /* ── Animation variants ── */
 const fadeUp: Variants = {

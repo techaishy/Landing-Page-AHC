@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 
 export default function About() {
   return (
@@ -77,9 +78,12 @@ export default function About() {
             <div className="absolute -inset-2 rounded-2xl 
               bg-linear-to-br from-yellow-500/20 to-transparent blur-xl -z-10" />
             
-            <img
+            <Image
               src="/assets/2.webp"
               alt="Tentang Perusahaan"
+                width={500}
+                height={300}
+
              className="
   rounded-2xl shadow-2xl w-full object-cover
   max-h-70 sm:max-h-90 md:max-h-none

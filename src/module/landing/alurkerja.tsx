@@ -96,9 +96,24 @@ export default function AlurKerja() {
             viewport={{ once: true }}
             className="text-3xl md:text-4xl font-bold text-gray-100"
           >
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-white via-[#93c5fd] to-white bg-size-[300%_300%] animate-[gradient_8s_ease_infinite]">
-             Proses Kerja Kalibrasi
-            </span>
+           <motion.span
+    className="
+      text-transparent bg-clip-text
+      bg-linear-to-r
+      from-white via-[#93c5fd] to-white
+      bg-size-[300%_300%]
+    "
+    animate={{
+      backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+    }}
+    transition={{
+      duration: 8,
+      repeat: Infinity,
+      ease: "easeInOut",
+    }}
+  >
+    Proses Kerja Kalibrasi  
+  </motion.span>
           </motion.h2>
           
 

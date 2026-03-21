@@ -1,10 +1,10 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
+import { ElementType} from "react";
 
 interface Props {
-  icon: any;
+  icon: ElementType;
   title: string;
   description: string;
   isActive: boolean;
@@ -20,18 +20,19 @@ export default function EquipmentCard({
   onActivate,
   onDeactivate,
 }: Props) {
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
+ const isTouchDevice =
+  typeof window !== "undefined" &&
+  !window.matchMedia("(hover: hover)").matches;
 
-  useEffect(() => {
-    const hasHover = window.matchMedia("(hover: hover)").matches;
-    setIsTouchDevice(!hasHover);
-  }, []);
-
-  const handleClick = () => {
-    if (isTouchDevice) {
-      isActive ? onDeactivate() : onActivate();
+const handleClick = () => {
+  if (isTouchDevice) {
+    if (isActive) {
+      onDeactivate();
+    } else {
+      onActivate();
     }
-  };
+  }
+};
 
   return (
     <motion.div

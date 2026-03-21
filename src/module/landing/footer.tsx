@@ -19,6 +19,7 @@ export default function Footer() {
       "Alat yang Dikalibrasi",
       "Mitra Layanan",       
       "Wilayah Layanan",
+      "Tim Kami",
       ],
     },
     { label: "Lokasi" },
@@ -29,6 +30,11 @@ export default function Footer() {
 
   const scrollTo = (item: string) => {
     const id = item.toLowerCase().replace(/\s/g, "");
+
+    if (item === "Tim Kami") {
+      router.push("/team");
+      return;
+    }
 
     if (item === "FAQ") {
       router.push("/faq");

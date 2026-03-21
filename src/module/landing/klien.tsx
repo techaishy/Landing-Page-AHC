@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, Variants } from "framer-motion";
+import { motion } from "framer-motion";
+import Image from "next/image";
 
 interface Client {
   id: number;
@@ -18,27 +19,7 @@ const clients: Client[] = [
   { id: 7, name: "PT. Citra Sejahtera", logo: "/klien/7.webp" },
 ];
 
-const containerVariants = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.12,
-    },
-  },
-};
 
-const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 60, scale: 0.9 },
-  show: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      duration: 0.8,
-      ease: [0.22, 1, 0.36, 1], // smooth cinematic easing
-    },
-  },
-};
 
 export default function Client() {
   return (
@@ -142,9 +123,11 @@ export default function Client() {
           bg-linear-to-br from-yellow-400/10 to-transparent"
         />
 
-        <img
+        <Image
           src={client.logo}
           alt={client.name}
+            width={200}
+            height={100}
           className="
             relative
             h-16

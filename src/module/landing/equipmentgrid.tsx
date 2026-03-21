@@ -18,7 +18,7 @@ export default function EquipmentGrid() {
     <section className="relative py-20 md:py-28 lg:py-32 px-4 sm:px-6 bg-[#060a14] overflow-hidden">
 
       {/* Background */}
-      <div className="absolute inset-0 -z-20 bg-gradient-to-b from-[#070b16] to-[#050814]" />
+      <div className="absolute inset-0 -z-20 bg-linear-to-b from-[#070b16] to-[#050814]" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.15),transparent_60%)]" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_bottom,rgba(99,102,241,0.1),transparent_60%)]" />
 

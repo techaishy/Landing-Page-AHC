@@ -1,14 +1,11 @@
 "use client";
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { motion, useMotionValue} from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export default function Contact() {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-
-  const x = useTransform(mouseX, [0, 1], [-40, 40]);
-  const y = useTransform(mouseY, [0, 1], [-30, 30]);
 
   function handleMouseMove(e: React.MouseEvent) {
     mouseX.set(e.clientX / window.innerWidth);

@@ -4,7 +4,8 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
 import { ChevronRight } from "lucide-react";
-import { label } from "framer-motion/client";
+import Image from "next/image";
+
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -26,6 +27,7 @@ export default function Navbar() {
       "Alat yang Dikalibrasi",
       "Mitra Layanan",       
       "Wilayah Layanan",
+      "Tim Kami",
       ],
     },
     { label: "Lokasi" },
@@ -52,6 +54,12 @@ export default function Navbar() {
   const navigateTo = (item: string) => {
     const id = item.toLowerCase().replace(/\s/g, "");
 
+    if (item === "Tim Kami") {
+      router.push("/team");
+      setOpen(false);
+      return;
+    }
+
     if (item === "FAQ") {
       router.push("/faq");
       setOpen(false);
@@ -75,8 +83,10 @@ export default function Navbar() {
     } else {
       if (id === "beranda") {
         window.scrollTo({ top: 0, behavior: "smooth" });
+        window.history.replaceState(null, "", "#beranda");
       } else {
         document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+window.history.replaceState(null, "", `#${id}`);
       }
     }
 
@@ -103,10 +113,10 @@ export default function Navbar() {
             onClick={() => navigateTo("Beranda")}
             className="flex items-center gap-4 text-white font-semibold hover:text-indigo-400/90 transition"
           >
-            <img src="/LOGO.png" alt="Logo" className="h-10 w-auto" />
+            <Image src="/LOGO.png" alt="Logo" width={100} height={100} className="h-10 w-auto" />
             <div className="w-px h-8 bg-white/30" />
             <span className="text-sm leading-tight tracking-wide text-left">
-              PT. AISHY HEALTH <br /> CALIBRATION
+             <h1> PT. AISHY HEALTH <br /> CALIBRATION</h1>
             </span>
           </button>
 
