@@ -40,9 +40,7 @@ export default function Client() {
           bg-yellow-500/10 blur-[200px] rounded-full"
       />
 
-      <div className="absolute inset-0 -z-10 opacity-[0.04] 
-        bg-[url('/noise.png')]" 
-      />
+      
 
       <div className="max-w-6xl mx-auto text-center">
         

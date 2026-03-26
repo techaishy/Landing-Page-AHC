@@ -54,8 +54,6 @@ export default function Services() {
         bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.08),transparent_60%)]"
       />
 
-      {/* noise */}
-      <div className="absolute inset-0 -z-10 opacity-[0.04] bg-[url('/noise.png')]" />
 
       <div className="max-w-6xl mx-auto">
         {/* Heading */}
