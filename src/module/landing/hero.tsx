@@ -29,49 +29,40 @@ export default function Hero() {
 
       {/* OVERLAY */}
       <div className="absolute inset-0 z-1 bg-black/20" />
-      <div className="absolute inset-0 z-2 bg-linear-to-br from-indigo-950/40 via-slate-950/60 to-black/50" />
+      <div className="absolute inset-0 z-2gbg-linear-to-brrom-indigo-950/30 via-slate-950/45 to-black/40" />
 
       {/* Glow blob */}
       <motion.div
-        className="absolute top-[-20%] left-1/2 -translate-x-1/2
-          w-[150vw] h-[150vw]
-          sm:w-[110vw] sm:h-[110vw]
-          md:w-[80vw] md:h-[80vw]
-          lg:w-[60vw] lg:h-[60vw]
-          bg-indigo-600/10 blur-[100px] md:blur-[140px]
-          rounded-full z-2"
+        className="absolute top-[-10%] left-1/2 -translate-x-1/2
+          w-[200vw] h-[200vw]
+          sm:w-[150vw] sm:h-[150vw]
+          md:w-screen md:h-[100vw]
+          lg:w-[70vw] lg:h-[70vw]
+          bg-indigo-600/10 blur-[80px] sm:blur-[120px] md:blur-[140px]
+          rounded-full z-2 pointer-events-none"
         animate={{ x: [-40, 40, -40], y: [0, 30, 0] }}
         transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <div className="absolute inset-0 z-2 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.12),transparent_50%)]" />
-      <div className="absolute inset-0 z-2 opacity-[0.03] bg-[url('/noise.png')]" />
+      <div className="absolute inset-0 z-2 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.12),transparent_50%)] pointer-events-none" />
+   
 
       {/* CONTENT */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-24 sm:py-28 md:py-32 lg:py-0 lg:min-h-screen flex items-center">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 py-20 sm:py-28 lg:py-0 lg:min-h-screen flex items-center">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: "easeOut" }}
-          className="flex flex-col justify-center w-full max-w-xs sm:max-w-lg md:max-w-xl lg:max-w-2xl"
+          className="flex flex-col justify-center w-full max-w-85 min-[400px]:max-w-sm sm:max-w-lg md:max-w-xl lg:max-w-2xl"
         >
-          {/* BADGE — optional visual anchor on mobile */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium tracking-wide text-blue-200 border border-blue-400/25 bg-blue-500/10 w-fit mb-5 sm:mb-6"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-           Bersertifikasi ISO 17025
-          </motion.div>
+       
 
           {/* TITLE */}
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-3xl xs:text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-bold leading-[1.15] tracking-tight text-left"
+            className="text-[2rem] min-[400px]:text-[2.25rem] pt-15 sm:text-5xl md:text-5xl lg:text-6xl font-bold leading-[1.15] tracking-tight text-left"
           >
             <motion.span
               className="block text-transparent bg-clip-text"
@@ -103,7 +94,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.25 }}
-            className="text-gray-200/90 mt-4 sm:mt-6 text-sm sm:text-base md:text-lg max-w-sm sm:max-w-md md:max-w-xl leading-relaxed drop-shadow-md"
+            className="text-gray-200/90 mt-4 sm:mt-5 md:mt-6 text-sm sm:text-base md:text-lg max-w-75 min-[400px]:max-w-xs sm:max-w-md md:max-w-xl leading-relaxed drop-shadow-md"
           >
             Melayani rumah sakit, klinik, puskesmas, dan laboratorium
             dengan standar mutu ISO 17025, teknisi berpengalaman,
@@ -115,7 +106,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="mt-8 sm:mt-10 flex flex-col xs:flex-row gap-3 sm:gap-4 w-full"
+            className="mt-7 sm:mt-9 md:mt-10 flex flex-col min-[400px]:flex-row gap-3 sm:gap-4 w-full"
           >
             {/* Tombol WhatsApp */}
             <motion.a
@@ -124,7 +115,7 @@ export default function Hero() {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              className="relative inline-flex items-center justify-center gap-2.5 py-3 sm:py-3.5 px-6 sm:px-8 rounded-xl font-semibold text-white text-sm sm:text-base overflow-hidden flex-1 xs:flex-none xs:w-auto min-w-0"
+              className="relative inline-flex items-center justify-center gap-2 py-3 sm:py-3.5 px-5 sm:px-7 rounded-xl font-semibold text-white text-sm sm:text-base overflow-hidden w-full min-[400px]:w-auto min-[400px]:flex-1"
               style={{
                 background: "linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #1e40af 100%)",
                 boxShadow: "0 4px 20px rgba(37,99,235,0.45), 0 0 0 1px rgba(59,130,246,0.2)",
@@ -176,7 +167,7 @@ export default function Hero() {
               onClick={handleConsultationClick}
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              className="relative inline-flex items-center justify-center gap-2.5 py-3 sm:py-3.5 px-6 sm:px-8 rounded-xl font-semibold text-sm sm:text-base overflow-hidden flex-1 xs:flex-none xs:w-auto min-w-0"
+              className="relative inline-flex items-center justify-center gap-2 py-3 sm:py-3.5 px-5 sm:px-7 rounded-xl font-semibold text-sm sm:text-base overflow-hidden w-full min-[400px]:w-auto min-[400px]:flex-1"
               style={{
                 background: "rgba(255,255,255,0.08)",
                 border: "1px solid rgba(147,197,253,0.4)",
@@ -185,9 +176,9 @@ export default function Hero() {
               }}
             >
               <motion.div
-                className="absolute inset-0 pointer-events-none opacity-0"
+                className="absolute inset-0 pointer-events-none"
+                style={{ background: "rgba(59,130,246,0.12)", opacity: 0 }}
                 whileHover={{ opacity: 1 }}
-                style={{ background: "rgba(59,130,246,0.12)" }}
                 transition={{ duration: 0.2 }}
               />
               <motion.div
@@ -225,7 +216,7 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="mt-8 sm:mt-10 flex flex-wrap gap-x-5 gap-y-2 text-xs text-gray-400"
+            className="mt-7 sm:mt-9 md:mt-10 flex flex-wrap gap-x-4 gap-y-2.5 text-[11px] sm:text-xs text-gray-400"
           >
             {["Teknisi Bersertifikat", "Laporan Resmi Terverifikasi", "Respons Cepat 24 Jam"].map((item) => (
               <span key={item} className="flex items-center gap-1.5">

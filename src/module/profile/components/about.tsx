@@ -79,7 +79,7 @@ export default function AboutProfile() {
            "
             >
               <p>
-                PT. Aishy Health Calibration adalah perusahaan yang bergerak
+                PT. Aishy Health Calibration berdiri sejak juni 2024 dan bergerak
                 dalam bidang jasa kalibrasi alat kesehatan, berkomitmen
                 memberikan layanan profesional, akurat, dan terpercaya.
               </p>

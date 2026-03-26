@@ -31,9 +31,7 @@ export default function About() {
       />
 
 
-      <div className="absolute inset-0 -z-10 opacity-[0.04] 
-        bg-[url('/noise.png')]" 
-      />
+  
 
       <div className="max-w-6xl mx-auto">
         

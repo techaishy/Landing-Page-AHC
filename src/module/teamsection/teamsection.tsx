@@ -98,7 +98,7 @@ function FlipCard({ member }: { member: TeamMember }) {
       style={{ perspective: 1000 }}
       onClick={() => setFlipped((f) => !f)}
     >
-      <div className="relative w-full" style={{ paddingBottom: "130%" }}>
+      <div className="relative w-full" style={{ paddingBottom: "110%" }}>
         <motion.div
           animate={{ rotateY: flipped ? 180 : 0 }}
           transition={{ duration: 0.7, ease: "easeInOut" }}
@@ -114,7 +114,7 @@ function FlipCard({ member }: { member: TeamMember }) {
               src={member.image}
               alt={member.name}
               fill
-              className="object-cover"
+              className="object-cover "
               style={{ filter: "brightness(0.75)" }}
             />
 
@@ -173,67 +173,72 @@ function FlipCard({ member }: { member: TeamMember }) {
 
 export default function TeamSection() {
   return (
-    <section className="relative bg-[#070b16] py-20 overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.05),transparent_70%)]" />
+    <section className="relative bg-[#070b16] py-16 sm:py-20 overflow-hidden">
+  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.05),transparent_70%)]" />
 
-      <div className="max-w-6xl mx-auto px-4">
-        {/* HEADER */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
-       
-
-          <motion.h2
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.6, ease: "easeOut" }}
-    viewport={{ once: true }}
-    className="text-2xl sm:text-3xl md:text-4xl pt-5 md:pt-12 font-bold mt-3"
-  >
-    <motion.span
-      className="
-        text-transparent bg-clip-text
-        bg-linear-to-r
-        from-white via-blue-300 to-white
-        bg-size-[300%_300%]
-      "
-      animate={{
-        backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-      }}
-      transition={{
-        duration: 8,
-        repeat: Infinity,
-        ease: "easeInOut",
-      }}
+  <div className="max-w-6xl mx-auto px-3 sm:px-4">
+    {/* HEADER */}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+      viewport={{ once: true }}
+      className="text-center mb-10 sm:mb-12"
     >
-      Tim Profesional
-    </motion.span>
-  </motion.h2>
-
-            <p className="text-gray-400 mt-4 max-w-xl mx-auto text-xs sm:text-sm leading-relaxed">
-    Didukung oleh tim yang berkompeten di bidang kalibrasi alat medis,
-    kami berkomitmen memberikan layanan pengukuran yang akurat dan
-    sesuai dengan prosedur yang berlaku.
-  </p>
-        </motion.div>
-
-        {/* GRID */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"
+      <motion.h2
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        viewport={{ once: true }}
+        className="text-xl sm:text-2xl md:text-3xl lg:text-4xl pt-4 md:pt-12 font-bold mt-3"
+      >
+        <motion.span
+          className="
+            text-transparent bg-clip-text
+            bg-linear-to-r
+            from-white via-blue-300 to-white
+            bg-size-[300%_300%]
+          "
+          animate={{
+            backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
         >
-          {team.map((member) => (
-            <FlipCard key={member.id} member={member} />
-          ))}
-        </motion.div>
-      </div>
-    </section>
+          Tim Ahli Kalibrasi
+        </motion.span>
+      </motion.h2>
+
+      <p className="text-gray-400 mt-3 sm:mt-4 max-w-xl mx-auto text-[11px] sm:text-xs md:text-sm leading-relaxed px-2">
+        Didukung oleh tim yang berkompeten di bidang kalibrasi alat medis,
+        kami berkomitmen memberikan layanan pengukuran yang akurat dan
+        sesuai dengan prosedur yang berlaku.
+      </p>
+    </motion.div>
+
+    {/* GRID */}
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true }}
+      className="
+  grid 
+  grid-cols-1 
+  sm:grid-cols-2 
+  md:grid-cols-3 
+  lg:grid-cols-4 
+  gap-4
+"
+    >
+      {team.map((member) => (
+        <FlipCard key={member.id} member={member} />
+      ))}
+    </motion.div>
+  </div>
+</section>
   );
 }
